@@ -96,7 +96,9 @@ async def publish_and_schedule_delete(
 
     try:
         text = pick_random_post()
-        sent = await context.bot.send_message(chat_id=chat_id, text=text)
+        sent = await context.bot.send_message(
+            chat_id=chat_id, text=text, disable_notification=True
+        )
         logger.info(
             "Опубликован пост (message_id=%s) в чат %s. Удаление через %s сек.",
             sent.message_id,
@@ -155,7 +157,9 @@ async def run_once(
     app = Application.builder().token(bot_token).build()
     async with app:
         text = pick_random_post()
-        sent = await app.bot.send_message(chat_id=chat_id, text=text)
+        sent = await app.bot.send_message(
+            chat_id=chat_id, text=text, disable_notification=True
+        )
         logger.info(
             "Опубликован пост (message_id=%s) в %s. Удаление через %s сек...",
             sent.message_id,
